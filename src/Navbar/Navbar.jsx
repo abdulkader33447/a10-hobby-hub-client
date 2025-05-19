@@ -5,9 +5,9 @@ import { Link } from "react-router";
 const Navbar = () => {
   return (
     <div>
-      <div className="navbar mb-10 sm:px-10 bg-base-100 shadow-sm">
+      <div className="navbar mb-10 sm:px-10 bg-[#EEF5FF] shadow-sm">
         <div className="navbar-start">
-          <div className="dropdown">
+          <div className="dropdown ">
             <div tabIndex={0} role="button" className="mr-2 lg:hidden">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -27,22 +27,22 @@ const Navbar = () => {
             </div>
             <ul
               tabIndex={0}
-              className="menu menu-sm  dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm bg-[#EEF5FF] dropdown-content rounded-box z-1 mt-3 w-28 p-2 shadow"
             >
               <li>
-                <a>Home</a>
+                <a className="hover:bg-[#EEF5FF] hover:underline ">Home</a>
               </li>
               <li>
-                <Link to="/login">LogIn</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
               </li>
               <li>
-                <Link>All Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">All Groups</Link>
               </li>
               <li>
-                <Link>Create Group</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
               </li>
               <li>
-                <Link>My Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">My Groups</Link>
               </li>
             </ul>
           </div>
@@ -51,24 +51,24 @@ const Navbar = () => {
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
              <li>
-                <Link className="hover:bg-white hover:underline " to="/">Home</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">Home</Link>
               </li>
               <li>
-                <Link className="hover:bg-white hover:underline " to="/login">LogIn</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
               </li>
               <li>
-                <Link className="hover:bg-white hover:underline ">All Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">All Groups</Link>
               </li>
               <li>
-                <Link className="hover:bg-white hover:underline ">Create Group</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
               </li>
               <li>
-                <Link className="hover:bg-white hover:underline ">My Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline ">My Groups</Link>
               </li>
           </ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">Button</a>
         </div>
       </div>
     </div>

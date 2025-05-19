@@ -5,21 +5,37 @@ import Navbar from "../Navbar/Navbar";
 const LogIn = () => {
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <div className="card bg-base-100  w-full mx-auto max-w-sm shrink-0 shadow-2xl">
         <div className="card-body">
           <h1 className="sm:text-5x text-3xl font-bold text-center">
             Login now
           </h1>
           <fieldset className="fieldset">
+            {/* email */}
             <label className="label">Email</label>
-            <input type="email" className="input" placeholder="Email" />
+            <input
+              type="email"
+              name="email"
+              className="input"
+              placeholder="Email"
+            />
+
+            {/* password */}
             <label className="label">Password</label>
-            <input type="password" className="input" placeholder="Password" />
+            <input
+              type="password"
+              name="password"
+              className="input"
+              placeholder="Password"
+              pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+            />
             <div>
               <a className="link link-hover">Forgot password?</a>
             </div>
-            <button className="btn btn-neutral mt-4">Login</button>
+            <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000] btn-neutral mt-4">
+              Login
+            </button>
             {/* Google */}
             <button className="btn mt-1 bg-white text-black border-[#e5e5e5]">
               <svg

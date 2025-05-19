@@ -46,9 +46,10 @@ const Register = () => {
               name="password"
               className="input"
               placeholder="Password"
+              pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
             />
 
-            <button className="btn btn-neutral mt-4">Register Now</button>
+            <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000] btn-neutral mt-4">Register Now</button>
             {/* Google */}
             <button className="btn mt-1 bg-white text-black border-[#e5e5e5]">
               <svg
@@ -81,7 +82,7 @@ const Register = () => {
               Login with Google
             </button>
             <p>
-              Don't have an account? please{" "}
+              Already have an account? please{" "}
               <Link className="text-blue-600 underline" to="/login">
                 Log In
               </Link>
