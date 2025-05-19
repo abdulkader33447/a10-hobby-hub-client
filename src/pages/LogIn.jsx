@@ -1,9 +1,11 @@
 import React from "react";
 import { Link } from "react-router";
+import Navbar from "../Navbar/Navbar";
 
 const LogIn = () => {
   return (
     <div>
+      <Navbar/>
       <div className="card bg-base-100  w-full mx-auto max-w-sm shrink-0 shadow-2xl">
         <div className="card-body">
           <h1 className="sm:text-5x text-3xl font-bold text-center">
