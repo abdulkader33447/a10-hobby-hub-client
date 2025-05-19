@@ -1,8 +1,34 @@
-import React from "react";
+import React, { useContext } from "react";
 import Navbar from "../Navbar/Navbar";
 import { Link } from "react-router";
+import { AuthContext } from "../contexts/AuthContext";
+import { configs } from "eslint-plugin-react-refresh";
 
 const Register = () => {
+  const { createUser } = useContext(AuthContext);
+  // console.log(createUser);
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const name = formData.get("name");
+    const photo = formData.get("photo");
+    const email = formData.get("email");
+    const password = formData.get("password");
+    console.log(name, photo, email, password);
+
+    // create user in the firebase
+     createUser(email,password)
+     .then(result =>{
+      console.log(result);
+     })
+     .catch(error =>{
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      console.log(error);
+     })
+  };
   return (
     <div>
       <Navbar />
@@ -11,7 +37,7 @@ const Register = () => {
           <h1 className="sm:text-5x text-3xl font-bold text-center">
             Register now
           </h1>
-          <fieldset className="fieldset">
+          <form onSubmit={handleRegister} className="fieldset">
             {/* name */}
             <label className="label">Name</label>
             <input
@@ -49,7 +75,9 @@ const Register = () => {
               pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
             />
 
-            <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000] btn-neutral mt-4">Register Now</button>
+            <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000] btn-neutral mt-4">
+              Register Now
+            </button>
             {/* Google */}
             <button className="btn mt-1 bg-white text-black border-[#e5e5e5]">
               <svg
@@ -87,7 +115,7 @@ const Register = () => {
                 Log In
               </Link>
             </p>
-          </fieldset>
+          </form>
         </div>
       </div>
     </div>

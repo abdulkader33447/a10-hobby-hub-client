@@ -11,7 +11,7 @@ const LogIn = () => {
           <h1 className="sm:text-5x text-3xl font-bold text-center">
             Login now
           </h1>
-          <fieldset className="fieldset">
+          <form className="fieldset">
             {/* email */}
             <label className="label">Email</label>
             <input
@@ -73,7 +73,7 @@ const LogIn = () => {
                 Register now
               </Link>
             </p>
-          </fieldset>
+          </form>
         </div>
       </div>
     </div>
