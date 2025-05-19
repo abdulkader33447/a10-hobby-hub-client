@@ -1,6 +1,6 @@
 
 import './App.css'
-import Navbar from './Navber/Navbar'
+import Navbar from './Navbar/Navbar'
 
 function App() {
   
