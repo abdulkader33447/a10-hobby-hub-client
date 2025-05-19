@@ -1,13 +1,13 @@
 
 import './App.css'
-import Navbar from './Navbar/Navbar'
+import HomePage from './pages/HomePage'
 
 function App() {
   
 
   return (
     <>
-      <Navbar></Navbar>
+      <HomePage></HomePage>
       
     </>
   )
