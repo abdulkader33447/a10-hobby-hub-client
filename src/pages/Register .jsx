@@ -3,6 +3,7 @@ import Navbar from "../Navbar/Navbar";
 import { Link } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
 import { configs } from "eslint-plugin-react-refresh";
+import Swal from "sweetalert2";
 
 const Register = () => {
   const { createUser } = useContext(AuthContext);
@@ -19,15 +20,21 @@ const Register = () => {
     console.log(name, photo, email, password);
 
     // create user in the firebase
-     createUser(email,password)
-     .then(result =>{
-      console.log(result);
-     })
-     .catch(error =>{
-      const errorCode = error.code;
-      const errorMessage = error.message;
-      console.log(error);
-     })
+    createUser(email, password)
+      .then((result) => {
+        Swal.fire({
+          
+          text: "Register successful! Let the hobbies begin!",
+          icon: "success",
+          timer: 2000,
+        });
+        console.log(result);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(error);
+      });
   };
   return (
     <div>
@@ -72,7 +79,7 @@ const Register = () => {
               name="password"
               className="input"
               placeholder="Password"
-              pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+              // pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
             />
 
             <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000] btn-neutral mt-4">

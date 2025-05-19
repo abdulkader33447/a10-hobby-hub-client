@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import HomePage from "../pages/HomePage";
 import LogIn from "../pages/LogIn";
 import Register from "../pages/Register ";
+import AllGroups from "../pages/AllGroups";
 
 const router = createBrowserRouter([
   {
@@ -13,8 +14,12 @@ const router = createBrowserRouter([
     element: <LogIn />,
   },
   {
-    path:"/register",
-    element:<Register/>
-  }
+    path: "/register",
+    element: <Register />,
+  },
+  {
+    path: "/all-group",
+    element: <AllGroups />,
+  },
 ]);
 export default router;

@@ -30,13 +30,13 @@ const Navbar = () => {
               className="menu menu-sm bg-[#EEF5FF] dropdown-content rounded-box z-1 mt-3 w-28 p-2 shadow"
             >
               <li>
-                <a className="hover:bg-[#EEF5FF] hover:underline ">Home</a>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">Home</Link>
               </li>
               <li>
                 <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">All Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/all-group">All Groups</Link>
               </li>
               <li>
                 <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
@@ -57,7 +57,7 @@ const Navbar = () => {
                 <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">All Groups</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/all-group">All Groups</Link>
               </li>
               <li>
                 <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
