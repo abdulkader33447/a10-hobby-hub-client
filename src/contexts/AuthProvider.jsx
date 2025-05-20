@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signOut,
 } from "firebase/auth";
 import { auth } from "../firebase/firebase.init";
 
@@ -18,6 +19,10 @@ const AuthProvider = ({ children }) => {
 
   const logInUser = (email, password) => {
     return signInWithEmailAndPassword(auth, email, password);
+  };
+
+  const logOutUser = () => {
+    return signOut(auth);
   };
 
   useEffect(() => {
@@ -35,6 +40,7 @@ const AuthProvider = ({ children }) => {
   const userInfo = {
     createUser,
     logInUser,
+    logOutUser,
     loading,
     user,
   };

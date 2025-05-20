@@ -3,9 +3,20 @@ import logo from "../assets/image.jpg";
 import { Link } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
 import { FaUserCircle } from "react-icons/fa";
+import { auth } from "../firebase/firebase.init";
 
 const Navbar = () => {
-  const {user} = useContext(AuthContext)
+  const { user,logOutUser } = useContext(AuthContext);
+
+  const handleLogOut = () => {
+    logOutUser(auth)
+    .then(()=>{
+      console.log("sign out");
+    })
+    .catch((error)=>{
+      console.log(error);
+    })
+  }
   return (
     <div>
       <div className="navbar mb-10 sm:px-10 bg-[#EEF5FF] shadow-sm">
@@ -37,14 +48,18 @@ const Navbar = () => {
                   Home
                 </Link>
               </li>
-              <li>
-                <Link
-                  className="hover:bg-[#EEF5FF] hover:underline "
-                  to="/login"
-                >
-                  LogIn
-                </Link>
-              </li>
+              {!user && (
+              
+                <li>
+                  <Link
+                    className="hover:bg-[#EEF5FF] hover:underline "
+                    to="/login"
+                  >
+                    LogIn
+                  </Link>
+                </li>
+              
+            )}
               <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
@@ -53,7 +68,9 @@ const Navbar = () => {
                   All Groups
                 </Link>
               </li>
-              <li>
+              {
+                user && (
+                  <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
                   to="/create-group"
@@ -61,6 +78,8 @@ const Navbar = () => {
                   Create Group
                 </Link>
               </li>
+                )
+              }
               <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
@@ -71,7 +90,9 @@ const Navbar = () => {
               </li>
             </ul>
           </div>
-          <Link to="/"><img className=" size-10 rounded-lg" src={logo} alt="" /></Link>
+          <Link to="/">
+            <img className=" size-10 rounded-lg" src={logo} alt="" />
+          </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
@@ -80,11 +101,18 @@ const Navbar = () => {
                 Home
               </Link>
             </li>
-            <li>
-              <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">
-                LogIn
-              </Link>
-            </li>
+            {!user && (
+              
+                <li>
+                  <Link
+                    className="hover:bg-[#EEF5FF] hover:underline "
+                    to="/login"
+                  >
+                    LogIn
+                  </Link>
+                </li>
+              
+            )}
             <li>
               <Link
                 className="hover:bg-[#EEF5FF] hover:underline "
@@ -112,20 +140,23 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          {
-            user? (
-              <>
-              <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full"/>
-              <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
-            Log Out
-          </a>
-              </>
-            ):(<>
-            <Link to="/login" className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
-            Log In
-          </Link>
-            </>)
-          }
+          {user ? (
+            <>
+              <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full" />
+              <Link onClick={handleLogOut} className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
+                Log Out
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]"
+              >
+                Log In
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </div>
