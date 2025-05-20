@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from "../Navbar/Navbar";
 import { Outlet } from "react-router";
 import Slider from "./Slider";
+import Footer from "../Footer";
 
 const HomePage = () => {
   return (
@@ -12,6 +13,7 @@ const HomePage = () => {
         <Outlet />
         <Slider/>
       </main>
+      <Footer/>
     </div>
   );
 };
