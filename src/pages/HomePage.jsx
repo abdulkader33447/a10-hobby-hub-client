@@ -3,17 +3,18 @@ import Navbar from "../Navbar/Navbar";
 import { Outlet } from "react-router";
 import Slider from "./Slider";
 import Footer from "../Footer";
+import Testimonials from "./Testimonials";
 
 const HomePage = () => {
   return (
     <div>
       <Navbar></Navbar>
       <main>
-        <h1>home page</h1>
         <Outlet />
-        <Slider/>
+        <Slider />
+        <Testimonials/>
       </main>
-      <Footer/>
+      <Footer />
     </div>
   );
 };
