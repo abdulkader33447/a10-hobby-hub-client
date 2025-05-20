@@ -3,6 +3,8 @@ import HomePage from "../pages/HomePage";
 import LogIn from "../pages/LogIn";
 import Register from "../pages/Register ";
 import AllGroups from "../pages/AllGroups";
+import CreateGroup from "../pages/CreateGroup";
+import MyGroup from "../pages/MyGroup";
 
 const router = createBrowserRouter([
   {
@@ -20,6 +22,14 @@ const router = createBrowserRouter([
   {
     path: "/all-group",
     element: <AllGroups />,
+  },
+  {
+    path: "/create-group",
+    element: <CreateGroup />,
+  },
+  {
+    path: "/my-group",
+    element: <MyGroup />,
   },
 ]);
 export default router;

@@ -30,19 +30,41 @@ const Navbar = () => {
               className="menu menu-sm bg-[#EEF5FF] dropdown-content rounded-box z-1 mt-3 w-28 p-2 shadow"
             >
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">Home</Link>
+                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">
+                  Home
+                </Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
+                <Link
+                  className="hover:bg-[#EEF5FF] hover:underline "
+                  to="/login"
+                >
+                  LogIn
+                </Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/all-group">All Groups</Link>
+                <Link
+                  className="hover:bg-[#EEF5FF] hover:underline "
+                  to="/all-group"
+                >
+                  All Groups
+                </Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
+                <Link
+                  className="hover:bg-[#EEF5FF] hover:underline "
+                  to="/create-group"
+                >
+                  Create Group
+                </Link>
               </li>
               <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">My Groups</Link>
+                <Link
+                  className="hover:bg-[#EEF5FF] hover:underline "
+                  to="/my-group"
+                >
+                  My Groups
+                </Link>
               </li>
             </ul>
           </div>
@@ -50,25 +72,46 @@ const Navbar = () => {
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
-             <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">Home</Link>
-              </li>
-              <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">LogIn</Link>
-              </li>
-              <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline " to="/all-group">All Groups</Link>
-              </li>
-              <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">Create Group</Link>
-              </li>
-              <li>
-                <Link className="hover:bg-[#EEF5FF] hover:underline ">My Groups</Link>
-              </li>
+            <li>
+              <Link className="hover:bg-[#EEF5FF] hover:underline " to="/">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">
+                LogIn
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="hover:bg-[#EEF5FF] hover:underline "
+                to="/all-group"
+              >
+                All Groups
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="hover:bg-[#EEF5FF] hover:underline  "
+                to="/create-group"
+              >
+                Create Group
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="hover:bg-[#EEF5FF] hover:underline "
+                to="/my-group"
+              >
+                My Groups
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="navbar-end">
-          <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">Button</a>
+          <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
+            Button
+          </a>
         </div>
       </div>
     </div>
