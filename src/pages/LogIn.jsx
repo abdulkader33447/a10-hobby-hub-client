@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import { AuthContext } from "../contexts/AuthContext";
 import Swal from "sweetalert2";
@@ -7,6 +7,7 @@ import Swal from "sweetalert2";
 const LogIn = () => {
   const { logInUser } = useContext(AuthContext);
   // console.log(logInUser);
+  const navigate = useNavigate()
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -24,6 +25,7 @@ const LogIn = () => {
               icon: "success",
               timer: 2000,
             });
+            navigate("/")
             console.log(result);
           })
           .catch((error) => {

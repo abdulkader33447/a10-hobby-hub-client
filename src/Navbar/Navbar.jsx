@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import logo from "../assets/image.jpg";
 import { Link } from "react-router";
+import { AuthContext } from "../contexts/AuthContext";
+import { FaUserCircle } from "react-icons/fa";
 
 const Navbar = () => {
+  const {user} = useContext(AuthContext)
   return (
     <div>
       <div className="navbar mb-10 sm:px-10 bg-[#EEF5FF] shadow-sm">
@@ -109,9 +112,20 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
-            Button
+          {
+            user? (
+              <>
+              <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full"/>
+              <a className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
+            Log Out
           </a>
+              </>
+            ):(<>
+            <Link to="/login" className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
+            Log In
+          </Link>
+            </>)
+          }
         </div>
       </div>
     </div>

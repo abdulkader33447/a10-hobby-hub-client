@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import Navbar from "../Navbar/Navbar";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
 import { configs } from "eslint-plugin-react-refresh";
 import Swal from "sweetalert2";
@@ -9,7 +9,10 @@ const Register = () => {
   const { createUser } = useContext(AuthContext);
   // console.log(createUser);
 
+  const navigate = useNavigate()
   const handleRegister = (e) => {
+
+
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -27,6 +30,7 @@ const Register = () => {
           icon: "success",
           timer: 2000,
         });
+        navigate("/")
         console.log(result);
       })
       .catch((error) => {
