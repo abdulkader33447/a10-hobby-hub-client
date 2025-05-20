@@ -1,8 +1,37 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router";
 import Navbar from "../Navbar/Navbar";
+import { AuthContext } from "../contexts/AuthContext";
+import Swal from "sweetalert2";
 
 const LogIn = () => {
+  const { logInUser } = useContext(AuthContext);
+  // console.log(logInUser);
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const email = formData.get("email");
+    const password = formData.get("password");
+    console.log(email, password);
+
+    // login user
+    logInUser(email, password)
+          .then((result) => {
+            Swal.fire({
+              text: "Log In successful! Let the hobbies begin!",
+              icon: "success",
+              timer: 2000,
+            });
+            console.log(result);
+          })
+          .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            console.log(errorCode,errorMessage);
+          });
+  };
   return (
     <div>
       <Navbar />
@@ -11,7 +40,7 @@ const LogIn = () => {
           <h1 className="sm:text-5x text-3xl font-bold text-center">
             Login now
           </h1>
-          <form className="fieldset">
+          <form onSubmit={handleLogin} className="fieldset">
             {/* email */}
             <label className="label">Email</label>
             <input
@@ -28,7 +57,7 @@ const LogIn = () => {
               name="password"
               className="input"
               placeholder="Password"
-              pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+              // pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
             />
             <div>
               <a className="link link-hover">Forgot password?</a>

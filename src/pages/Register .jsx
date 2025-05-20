@@ -23,7 +23,6 @@ const Register = () => {
     createUser(email, password)
       .then((result) => {
         Swal.fire({
-          
           text: "Register successful! Let the hobbies begin!",
           icon: "success",
           timer: 2000,
