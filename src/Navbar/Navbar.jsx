@@ -6,17 +6,18 @@ import { FaUserCircle } from "react-icons/fa";
 import { auth } from "../firebase/firebase.init";
 
 const Navbar = () => {
-  const { user,logOutUser } = useContext(AuthContext);
+  const { user, logOutUser } = useContext(AuthContext);
+  console.log(user);
 
   const handleLogOut = () => {
     logOutUser(auth)
-    .then(()=>{
-      console.log("sign out");
-    })
-    .catch((error)=>{
-      console.log(error);
-    })
-  }
+      .then(() => {
+        console.log("sign out");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <div>
       <div className="navbar mb-10 sm:px-10 bg-[#EEF5FF] shadow-sm">
@@ -49,7 +50,6 @@ const Navbar = () => {
                 </Link>
               </li>
               {!user && (
-              
                 <li>
                   <Link
                     className="hover:bg-[#EEF5FF] hover:underline "
@@ -58,8 +58,7 @@ const Navbar = () => {
                     LogIn
                   </Link>
                 </li>
-              
-            )}
+              )}
               <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
@@ -68,18 +67,16 @@ const Navbar = () => {
                   All Groups
                 </Link>
               </li>
-              {
-                user && (
-                  <li>
-                <Link
-                  className="hover:bg-[#EEF5FF] hover:underline "
-                  to="/create-group"
-                >
-                  Create Group
-                </Link>
-              </li>
-                )
-              }
+              {user && (
+                <li>
+                  <Link
+                    className="hover:bg-[#EEF5FF] hover:underline "
+                    to="/create-group"
+                  >
+                    Create Group
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
@@ -102,16 +99,14 @@ const Navbar = () => {
               </Link>
             </li>
             {!user && (
-              
-                <li>
-                  <Link
-                    className="hover:bg-[#EEF5FF] hover:underline "
-                    to="/login"
-                  >
-                    LogIn
-                  </Link>
-                </li>
-              
+              <li>
+                <Link
+                  className="hover:bg-[#EEF5FF] hover:underline "
+                  to="/login"
+                >
+                  LogIn
+                </Link>
+              </li>
             )}
             <li>
               <Link
@@ -142,8 +137,17 @@ const Navbar = () => {
         <div className="navbar-end">
           {user ? (
             <>
-              <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full" />
-              <Link onClick={handleLogOut} className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]">
+              <Link>
+                {user.photoURL ? (
+                  <img className="size-10 sm:mr-4 mr-2 rounded-full" src={user.photoURL} />
+                ) : (
+                  <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full" />
+                )}
+              </Link>
+              <Link
+                onClick={handleLogOut}
+                className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff] text-[#000000]"
+              >
                 Log Out
               </Link>
             </>

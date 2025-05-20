@@ -4,23 +4,44 @@ import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
 import { configs } from "eslint-plugin-react-refresh";
 import Swal from "sweetalert2";
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../firebase/firebase.init";
 
 const Register = () => {
   const { createUser } = useContext(AuthContext);
   // console.log(createUser);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
+  const provider = new GoogleAuthProvider();
+
+  const handleGoogleLogIn = () => {
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        Swal.fire({
+          text: "Register with google successful! Let the hobbies begin!",
+          icon: "success",
+          timer: 2000,
+        });
+        navigate("/");
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const handleRegister = (e) => {
-
-
     e.preventDefault();
-    const form = e.target;
-    const formData = new FormData(form);
-    const name = formData.get("name");
-    const photo = formData.get("photo");
-    const email = formData.get("email");
-    const password = formData.get("password");
-    console.log(name, photo, email, password);
+    const name = e.target.name.value;
+    const photoURL = e.target.photoURL.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    console.log(name, photoURL, email, password);
 
     // create user in the firebase
     createUser(email, password)
@@ -30,8 +51,20 @@ const Register = () => {
           icon: "success",
           timer: 2000,
         });
-        navigate("/")
+        navigate("/");
         console.log(result);
+
+        //--- update user for access displayName & photoURL---
+        const profile = {
+          displayName: name,
+          photoURL: photoURL,
+        };
+        updateProfile(auth.currentUser, profile)
+          .then(() => {
+            // console.log("user profile update");
+          })
+          .catch((error) => console.log(error));
+          //--- update user for access displayName & photoURL---
       })
       .catch((error) => {
         const errorCode = error.code;
@@ -61,7 +94,7 @@ const Register = () => {
             <label className="label">Photo URL</label>
             <input
               type="text"
-              name="photo"
+              name="photoURL"
               className="input"
               placeholder="Photo URL"
             />
@@ -89,7 +122,10 @@ const Register = () => {
               Register Now
             </button>
             {/* Google */}
-            <button className="btn mt-1 bg-white text-black border-[#e5e5e5]">
+            <button
+              onClick={handleGoogleLogIn}
+              className="btn mt-1 bg-white text-black border-[#e5e5e5]"
+            >
               <svg
                 aria-label="Google logo"
                 width="16"

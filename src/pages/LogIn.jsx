@@ -3,11 +3,30 @@ import { Link, useNavigate } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import { AuthContext } from "../contexts/AuthContext";
 import Swal from "sweetalert2";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../firebase/firebase.init";
 
 const LogIn = () => {
   const { logInUser } = useContext(AuthContext);
   // console.log(logInUser);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
+  const provider = new GoogleAuthProvider();
+  const handleGoogleSignIn = () => {
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        Swal.fire({
+          text: "Login with google successful! Let the hobbies begin!",
+          icon: "success",
+          timer: 2000,
+        });
+        navigate("/");
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -19,20 +38,20 @@ const LogIn = () => {
 
     // login user
     logInUser(email, password)
-          .then((result) => {
-            Swal.fire({
-              text: "Log In successful! Let the hobbies begin!",
-              icon: "success",
-              timer: 2000,
-            });
-            navigate("/")
-            console.log(result);
-          })
-          .catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
-            console.log(errorCode,errorMessage);
-          });
+      .then((result) => {
+        Swal.fire({
+          text: "Log In successful! Let the hobbies begin!",
+          icon: "success",
+          timer: 2000,
+        });
+        navigate("/");
+        console.log(result);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorCode, errorMessage);
+      });
   };
   return (
     <div>
@@ -68,7 +87,10 @@ const LogIn = () => {
               Login
             </button>
             {/* Google */}
-            <button className="btn mt-1 bg-white text-black border-[#e5e5e5]">
+            <button
+              onClick={handleGoogleSignIn}
+              className="btn mt-1 bg-white text-black border-[#e5e5e5]"
+            >
               <svg
                 aria-label="Google logo"
                 width="16"
