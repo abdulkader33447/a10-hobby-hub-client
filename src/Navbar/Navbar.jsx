@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import "./Navbar.css"
 import logo from "../assets/image.jpg";
 import { Link } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
@@ -7,7 +8,7 @@ import { auth } from "../firebase/firebase.init";
 
 const Navbar = () => {
   const { user, logOutUser } = useContext(AuthContext);
-  console.log(user);
+  // console.log(user);
 
   const handleLogOut = () => {
     logOutUser(auth)
@@ -88,7 +89,7 @@ const Navbar = () => {
             </ul>
           </div>
           <Link to="/">
-            <img className=" size-10 rounded-lg" src={logo} alt="" />
+            <img className=" size-10 rounded-lg " src={logo} alt="" />
           </Link>
         </div>
         <div className="navbar-center hidden lg:flex">

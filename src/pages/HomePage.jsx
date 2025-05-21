@@ -13,10 +13,8 @@ const HomePage = () => {
       <main>
         <Outlet />
         <Slider />
-
-        <Testimonials/>
-
-        <WhyChoose/>
+        <Testimonials />
+        <WhyChoose />
       </main>
       <Footer />
     </div>

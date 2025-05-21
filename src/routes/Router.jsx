@@ -5,6 +5,9 @@ import Register from "../pages/Register ";
 import AllGroups from "../pages/AllGroups";
 import CreateGroup from "../pages/CreateGroup";
 import MyGroup from "../pages/MyGroup";
+import Loading from "../pages/Loading";
+import PrivateRoute from "../privateRoute/PrivateRoute";
+import GroupDetail from "../pages/GroupDetail";
 
 const router = createBrowserRouter([
   {
@@ -21,11 +24,27 @@ const router = createBrowserRouter([
   },
   {
     path: "/all-group",
+    loader: () => fetch("http://localhost:3000/group"),
+    hydrateFallbackElement: <Loading />,
     element: <AllGroups />,
   },
   {
     path: "/create-group",
-    element: <CreateGroup />,
+    element: (
+      <PrivateRoute>
+        <CreateGroup />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "group-detail/:id",
+    loader: ({ params }) => fetch(`http://localhost:3000/group/${params.id}`),
+    hydrateFallbackElement: <Loading />,
+    element: (
+      <PrivateRoute>
+        <GroupDetail />
+      </PrivateRoute>
+    ),
   },
   {
     path: "/my-group",

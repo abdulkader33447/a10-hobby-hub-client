@@ -1,0 +1,28 @@
+import React from "react";
+import { Link } from "react-router";
+
+const Group = ({ group }) => {
+  const { description, groupName, imageURL, _id } = group;
+  return (
+    <div>
+      <div className="card bg-base-100 image-full h-full shadow-sm">
+        <figure>
+          <img src={imageURL} alt="Shoes" />
+        </figure>
+        <div className="card-body">
+          <h2 className="card-title">{groupName} group</h2>
+          <p>{description}</p>
+          <div className="card-actions justify-end">
+            <Link to={`/group-detail/${_id}`}>
+              <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
+                See More
+              </button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Group;

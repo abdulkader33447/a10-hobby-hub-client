@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import { AuthContext } from "../contexts/AuthContext";
 import Swal from "sweetalert2";
@@ -10,17 +10,20 @@ const LogIn = () => {
   const { logInUser } = useContext(AuthContext);
   // console.log(logInUser);
   const navigate = useNavigate();
+  const location = useLocation();
+  // console.log(location);
 
   const provider = new GoogleAuthProvider();
   const handleGoogleSignIn = () => {
     signInWithPopup(auth, provider)
       .then((result) => {
+        navigate(`${location.state ? location.state : "/"}`);
         Swal.fire({
           text: "Login with google successful! Let the hobbies begin!",
           icon: "success",
           timer: 2000,
         });
-        navigate("/");
+
         console.log(result);
       })
       .catch((error) => {
@@ -39,6 +42,7 @@ const LogIn = () => {
     // login user
     logInUser(email, password)
       .then((result) => {
+        navigate(`${location.state ? location.state : "/"}`);
         Swal.fire({
           text: "Log In successful! Let the hobbies begin!",
           icon: "success",
