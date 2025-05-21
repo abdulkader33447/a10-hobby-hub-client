@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router";
+import { AuthContext } from "./contexts/AuthContext";
 
 const Footer = () => {
+  const { user } = useContext(AuthContext);
   return (
     <div>
       <footer className="footer footer-horizontal footer-center  text-base-content rounded p-10 bg-[#EEF5FF]">
@@ -11,11 +13,13 @@ const Footer = () => {
               Home
             </Link>
           </li>
-          <li>
-            <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">
-              LogIn
-            </Link>
-          </li>
+          {!user && (
+            <li>
+              <Link className="hover:bg-[#EEF5FF] hover:underline " to="/login">
+                LogIn
+              </Link>
+            </li>
+          )}
           <li>
             <Link
               className="hover:bg-[#EEF5FF] hover:underline "

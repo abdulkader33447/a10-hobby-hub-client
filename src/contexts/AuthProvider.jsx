@@ -27,15 +27,12 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
-      // console.log("in useEffect current user",currentUser);
-
       setUser(currentUser);
       setLoading(false);
     });
-    return () => {
-      unSubscribe();
-    };
-  });
+
+    return () => unSubscribe();
+  }, []);
 
   const userInfo = {
     createUser,
