@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer";
 import Swal from "sweetalert2";
+import { AuthContext } from "../contexts/AuthContext";
 
 const CreateGroup = () => {
+const {user} = useContext(AuthContext)
+
   const handleCreateGroup = (e) => {
     e.preventDefault();
     // console.log('after submit');
@@ -32,7 +35,7 @@ const CreateGroup = () => {
           });
         }
 
-        console.log("after creating group to db", data);
+        // console.log("after creating group to db", data);
       });
   };
   return (
@@ -47,22 +50,24 @@ const CreateGroup = () => {
           className="fieldset bg-[#EEF5FF] border-base-300 rounded-box w-full mx-auto border p-4"
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* input-1 */}
             <fieldset className="fieldset  rounded-box  p-2">
               <label className="label ">Group Name</label>
               <input
                 type="text"
-                className="input w-full border-none outline-0 rounded-box"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none outline-0 rounded-box"
                 placeholder="Enter group name"
                 name="groupName"
               />
             </fieldset>
 
+            {/* input-2 */}
             <fieldset className="fieldset rounded-box p-2">
               <label className="label ">Hobby Category </label>
               <select
                 name="hobbyCategory"
                 id=""
-                className="outline-none bg-white p-[10px] rounded-box"
+                className="outline-none focus:bg-[#c9ddf6] bg-white p-[11px] rounded-box"
               >
                 <option value="Drawing & Painting">Drawing & Painting</option>
                 <option value="Photography">Photography</option>
@@ -75,72 +80,87 @@ const CreateGroup = () => {
               </select>
             </fieldset>
 
+            {/* input-3 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">Description</label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Description"
                 name="description"
               />
             </fieldset>
 
+            {/* input-4 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">Meeting Location</label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Meeting Location"
                 name="meetingLocation"
               />
             </fieldset>
 
+            {/* input-5 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">Max Members</label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Max Members "
                 name="maxMembers"
               />
             </fieldset>
 
+            {/* input-6 */}
             <fieldset className="fieldset  rounded-box p-2">
-              <label className="label ">Start Date</label>
+              <label
+                htmlFor="startDate"
+                className="label"
+              >
+                Start Date <span className="text-red-500">*</span>
+              </label>
               <input
-                type="text"
-                className="input w-full border-none rounded-box"
-                placeholder="Start Date"
+                type="date"
                 name="startDate"
+                required
+                min={new Date().toISOString().split("T")[0]}
+                className="mt-1 block w-full focus:outline-none focus:bg-[#c9ddf6] rounded-box p-[10px] bg-white   focus:ring-blue-200"
               />
             </fieldset>
 
+            {/* input-7 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">Image URL</label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Image URL"
                 name="imageURL"
               />
             </fieldset>
 
+            {/* input-8 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">User Name </label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
-                placeholder="User Name"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
+                value={user.displayName}
+                readOnly
                 name="userName"
               />
             </fieldset>
 
+            {/* input-9 */}
             <fieldset className="fieldset  rounded-box p-2">
               <label className="label ">User Email</label>
               <input
                 type="text"
-                className="input w-full border-none rounded-box"
-                placeholder="User Email"
+                className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
+                value={user.email}
+                readOnly
                 name="userEmail"
               />
             </fieldset>

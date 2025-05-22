@@ -39,7 +39,7 @@ const Footer = () => {
           <li>
             <Link
               className="hover:bg-[#EEF5FF] hover:underline "
-              to="/my-group"
+              to="/my-groups"
             >
               My Groups
             </Link>

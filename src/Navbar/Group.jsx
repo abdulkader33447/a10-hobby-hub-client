@@ -10,7 +10,7 @@ const Group = ({ group }) => {
           <img src={imageURL} alt="Shoes" />
         </figure>
         <div className="card-body">
-          <h2 className="card-title">{groupName} group</h2>
+          <h1 className="card-title sm:text-3xl text-2xl">{groupName} group</h1>
           <p>{description}</p>
           <div className="card-actions justify-end">
             <Link to={`/group-detail/${_id}`}>

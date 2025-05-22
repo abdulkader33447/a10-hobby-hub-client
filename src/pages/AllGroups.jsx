@@ -7,7 +7,7 @@ import Group from "../Navbar/Group";
 
 const AllGroups = () => {
   const groups = useLoaderData();
-  console.log(groups);
+  // console.log(groups);
   return (
     <div>
       <Navbar />

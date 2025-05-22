@@ -4,10 +4,11 @@ import LogIn from "../pages/LogIn";
 import Register from "../pages/Register ";
 import AllGroups from "../pages/AllGroups";
 import CreateGroup from "../pages/CreateGroup";
-import MyGroup from "../pages/MyGroup";
+// import MyGroup from "../pages/MyGroup";
 import Loading from "../pages/Loading";
 import PrivateRoute from "../privateRoute/PrivateRoute";
 import GroupDetail from "../pages/GroupDetail";
+import MyGroups from "../pages/MyGroups";
 
 const router = createBrowserRouter([
   {
@@ -47,8 +48,12 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path: "/my-group",
-    element: <MyGroup />,
+    path: "/my-groups",
+    element: (
+      <PrivateRoute>
+        <MyGroups />
+      </PrivateRoute>
+    ),
   },
 ]);
 export default router;
