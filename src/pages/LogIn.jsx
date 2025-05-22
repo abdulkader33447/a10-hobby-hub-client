@@ -49,7 +49,7 @@ const LogIn = () => {
           timer: 2000,
         });
         navigate("/");
-        console.log(result);
+        // console.log(result);
       })
       .catch((error) => {
         const errorCode = error.code;

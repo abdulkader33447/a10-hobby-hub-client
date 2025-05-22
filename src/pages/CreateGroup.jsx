@@ -41,7 +41,7 @@ const {user} = useContext(AuthContext)
   return (
     <div>
       <Navbar />
-      <div className="min-h-[calc(100vh-288px)] sm:w-10/12 mx-auto p-2 mb-15">
+      <div className="min-h-[calc(100vh-388px)] sm:w-10/12 mx-auto p-2 mb-15">
         <h1 className="text-center sm:text-5xl text-2xl font-semibold py-5">
           Create a group
         </h1>
