@@ -1,9 +1,10 @@
-import React from "react";
-import { useLoaderData } from "react-router";
+import React, { useState } from "react";
+import { Link, useLoaderData } from "react-router";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer";
 
 const GroupDetail = () => {
+  const [showFull, setShowFull] = useState(false);
   const groupDetails = useLoaderData();
   console.log(groupDetails);
 
@@ -32,7 +33,57 @@ const GroupDetail = () => {
                 </h2>
 
                 <p className="text-base text-gray-700 md:text-lg">
-                  {description}
+                  {/* {description.length > 200 ? (
+                    <>
+                      {" "}
+                      {description.slice(0, 200)}... {""}{" "}
+                      <Link to="">Read More</Link>
+                    </>
+                  ) : (
+                    description
+                  )} */}
+
+                  {/* {description.length > 200 && !showFull ? (
+                    <>
+                      {description.slice(0, 200)}...
+                      <button
+                        onClick={() => setShowFull(true)}
+                        className="text-blue-600 ml-1 underline"
+                      >
+                        Read More
+                      </button>
+                    </>
+                  ) : (
+                    description
+                  )} */}
+
+                  {description.length > 200 ? (
+                    <>
+                      {showFull ? (
+                        <>
+                          {description}
+                          <button
+                            onClick={() => setShowFull(false)}
+                            className="text-blue-600 ml-2 underline cursor-pointer"
+                          >
+                            See Less
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          {description.slice(0, 200)}...
+                          <button
+                            onClick={() => setShowFull(true)}
+                            className="text-blue-600 ml-2 underline cursor-pointer"
+                          >
+                            See More
+                          </button>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    description
+                  )}
                 </p>
                 <h2></h2>
               </div>
@@ -117,7 +168,8 @@ const GroupDetail = () => {
                         />
                       </svg>
                     </span>
-                    Host name<span className="text-gray-400"> : {userName}</span>
+                    Host name
+                    <span className="text-gray-400"> : {userName}</span>
                   </li>
                   <li className="flex">
                     <span className="mr-1">
@@ -135,7 +187,8 @@ const GroupDetail = () => {
                         />
                       </svg>
                     </span>
-                    Host Email <span className="text-gray-400">: {userEmail}</span>
+                    Host Email{" "}
+                    <span className="text-gray-400">: {userEmail}</span>
                   </li>
                   {/* <li className="flex">
                     <span className="mr-1">

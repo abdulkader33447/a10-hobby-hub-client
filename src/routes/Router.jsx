@@ -9,6 +9,7 @@ import Loading from "../pages/Loading";
 import PrivateRoute from "../privateRoute/PrivateRoute";
 import GroupDetail from "../pages/GroupDetail";
 import MyGroups from "../pages/MyGroups";
+import UpdateGroup from "../pages/UpdateGroup";
 
 const router = createBrowserRouter([
   {
@@ -52,6 +53,16 @@ const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <MyGroups />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/updateGroup/:id",
+    loader: ({ params }) => fetch(`http://localhost:3000/group/${params.id}`),
+    hydrateFallbackElement: <Loading />,
+    element: (
+      <PrivateRoute>
+        <UpdateGroup />
       </PrivateRoute>
     ),
   },
