@@ -10,6 +10,7 @@ import PrivateRoute from "../privateRoute/PrivateRoute";
 import GroupDetail from "../pages/GroupDetail";
 import MyGroups from "../pages/MyGroups";
 import UpdateGroup from "../pages/UpdateGroup";
+import Error from "../pages/Error";
 
 const router = createBrowserRouter([
   {
@@ -65,6 +66,10 @@ const router = createBrowserRouter([
         <UpdateGroup />
       </PrivateRoute>
     ),
+  },
+  {
+    path:"/*",
+    element:<Error/>
   },
 ]);
 export default router;
