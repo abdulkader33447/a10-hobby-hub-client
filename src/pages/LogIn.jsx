@@ -116,6 +116,7 @@ const LogIn = () => {
               </button>
               {/* Google */}
               <button
+              type="button"
                 onClick={handleGoogleSignIn}
                 className="btn mt-1 bg-white text-black border-[#e5e5e5]"
               >

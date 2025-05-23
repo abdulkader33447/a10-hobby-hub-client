@@ -144,6 +144,7 @@ const Register = () => {
               </button>
               {/* Google */}
               <button
+              type="button"
                 onClick={handleGoogleLogIn}
                 className="btn mt-1 bg-white text-black border-[#e5e5e5]"
               >
