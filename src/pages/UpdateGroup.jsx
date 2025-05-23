@@ -23,12 +23,12 @@ const UpdateGroup = () => {
 
   const handleUpdateGroup = (e) => {
     e.preventDefault();
-    console.log("after submit");
+    // console.log("after submit");
 
     const form = e.target;
     const formData = new FormData(form);
     const updateGroup = Object.fromEntries(formData.entries());
-    console.log(updateGroup);
+    // console.log(updateGroup);
 
     // send updated group to the db
     fetch(`http://localhost:3000/group/${_id}`, {

@@ -25,7 +25,7 @@ const LogIn = () => {
           timer: 2000,
         });
 
-        console.log(result);
+        // console.log(result);
       })
       .catch((error) => {
         console.log(error);

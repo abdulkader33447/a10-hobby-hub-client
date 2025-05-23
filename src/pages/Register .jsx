@@ -29,10 +29,10 @@ const Register = () => {
           timer: 2000,
         });
         navigate("/");
-        console.log(result);
+        // console.log(result);
       })
       .catch((error) => {
-        console.log(error);
+        // console.log(error);
       });
   };
   // password REGEX
@@ -49,7 +49,7 @@ const Register = () => {
     const photoURL = e.target.photoURL.value;
     const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log(name, photoURL, email, password);
+    // console.log(name, photoURL, email, password);
 
     if (!isValidPassword(password)) {
       Swal.fire({

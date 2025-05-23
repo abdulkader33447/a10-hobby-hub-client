@@ -22,7 +22,7 @@ const MyGroups = () => {
 
   // delete
   const handleDeleteGroup = (_id) => {
-    console.log("delete clicked", _id);
+    // console.log("delete clicked", _id);
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -32,7 +32,7 @@ const MyGroups = () => {
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
-      console.log(result.isConfirmed);
+      // console.log(result.isConfirmed);
 
       if (result.isConfirmed) {
         // start deleting the group
