@@ -1,12 +1,17 @@
-# React + Vite
+# 🎯 HobbyHub - Discover & Join Local Hobby Groups
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🌐 **Live Site:** [https://hobbyhub-community.web.app](https://hobbyhub-community.web.app)
 
-Currently, two official plugins are available:
+HobbyHub is a vibrant platform where people can discover, or create local hobby-based groups such as book clubs, hiking teams, painting circles, and more. It fosters a sense of community through shared interests and real-life meetups.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- 🔐 **Firebase Authentication:** Secure login and registration with Google & Email.
+- 🧭 **Group Discovery:** Browse and explore hobby groups by category and interests.
+- 📝 **Create & Manage Groups:** Authenticated users can create, edit, and delete their own groups.
+- 📅 **Event Info & Status:** Each group displays start date, location, host info, and status (active/expired).
+- 📱 **Responsive Design:** Fully optimized for mobile, tablet, and desktop devices.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+Feel free to fork or contribute to this project if you'd like to add more exciting features!

@@ -6,7 +6,7 @@ import Footer from "../Footer";
 const GroupDetail = () => {
   const [showFull, setShowFull] = useState(false);
   const groupDetails = useLoaderData();
-  console.log(groupDetails);
+  // console.log(groupDetails);
 
   const {
     description,
@@ -20,6 +20,8 @@ const GroupDetail = () => {
     userName,
     _id,
   } = groupDetails;
+
+  const isExpired = new Date(startDate) < new Date();
   return (
     <div>
       <Navbar />
@@ -210,10 +212,16 @@ const GroupDetail = () => {
                   </li> */}
                 </ul>
               </div>
+              {isExpired ? (
+              <p className="text-center">The group is no longer active</p>
+            ) : (
+              <button className="btn btn-block mt-4 border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
+                Join Group
+              </button>
+            )}
             </div>
-            <button className="btn btn-block border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
-              Join Group
-            </button>
+            
+
             <div>
               <img
                 className="object-cover w-full h-56 rounded shadow-lg sm:h-96"

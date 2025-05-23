@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import "./Navbar.css"
+import "./Navbar.css";
 import logo from "../assets/image.jpg";
 import { Link } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
@@ -81,7 +81,7 @@ const Navbar = () => {
               <li>
                 <Link
                   className="hover:bg-[#EEF5FF] hover:underline "
-                  to="/my-groups"
+                  to="/myGroups"
                 >
                   My Groups
                 </Link>
@@ -128,7 +128,7 @@ const Navbar = () => {
             <li>
               <Link
                 className="hover:bg-[#EEF5FF] hover:underline "
-                to="/my-groups"
+                to="/myGroups"
               >
                 My Groups
               </Link>
@@ -138,9 +138,15 @@ const Navbar = () => {
         <div className="navbar-end">
           {user ? (
             <>
-              <Link className="tooltip tooltip-bottom" data-tip={user.displayName}>
-                {user.photoURL ? (
-                  <img className="size-10 sm:mr-4 mr-2 rounded-full tooltip"  src={user.photoURL} />
+              <Link
+                className="tooltip tooltip-bottom"
+                data-tip={user?.displayName}
+              >
+                {user?.photoURL ? (
+                  <img
+                    className="size-10 sm:mr-4 mr-2 rounded-full "
+                    src={user?.photoURL}
+                  />
                 ) : (
                   <FaUserCircle className=" text-[#b4d4ff] sm:mr-4 mr-2 size-10 rounded-full" />
                 )}

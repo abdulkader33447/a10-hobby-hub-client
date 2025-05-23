@@ -10,13 +10,13 @@ const UpdateGroup = () => {
   const {
     description,
     groupName,
-    hobbyCategory,
+    // hobbyCategory,
     imageURL,
     maxMembers,
     meetingLocation,
     startDate,
-    userEmail,
-    userName,
+    // userEmail,
+    // userName,
     _id,
   } = useLoaderData();
   // console.log(userEmail);
@@ -71,6 +71,7 @@ const UpdateGroup = () => {
                 className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none outline-0 rounded-box"
                 placeholder="Enter group name"
                 name="groupName"
+                defaultValue={groupName}
               />
             </fieldset>
 
@@ -81,6 +82,7 @@ const UpdateGroup = () => {
                 name="hobbyCategory"
                 id=""
                 className="outline-none focus:bg-[#c9ddf6] bg-white p-[11px] rounded-box"
+                
               >
                 <option value="Drawing & Painting">Drawing & Painting</option>
                 <option value="Photography">Photography</option>
@@ -101,6 +103,7 @@ const UpdateGroup = () => {
                 className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Description"
                 name="description"
+                defaultValue={description}
               />
             </fieldset>
 
@@ -112,6 +115,7 @@ const UpdateGroup = () => {
                 className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Meeting Location"
                 name="meetingLocation"
+                defaultValue={meetingLocation}
               />
             </fieldset>
 
@@ -123,6 +127,7 @@ const UpdateGroup = () => {
                 className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Max Members "
                 name="maxMembers"
+                defaultValue={maxMembers}
               />
             </fieldset>
 
@@ -137,6 +142,7 @@ const UpdateGroup = () => {
                 required
                 min={new Date().toISOString().split("T")[0]}
                 className="mt-1 block w-full focus:outline-none focus:bg-[#c9ddf6] rounded-box p-[10px] bg-white   focus:ring-blue-200"
+                defaultValue={startDate}
               />
             </fieldset>
 
@@ -148,6 +154,7 @@ const UpdateGroup = () => {
                 className="input focus:outline-none focus:bg-[#c9ddf6] w-full border-none rounded-box"
                 placeholder="Image URL"
                 name="imageURL"
+                defaultValue={imageURL}
               />
             </fieldset>
 

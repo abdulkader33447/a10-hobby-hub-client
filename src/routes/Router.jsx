@@ -15,6 +15,8 @@ import Error from "../pages/Error";
 const router = createBrowserRouter([
   {
     path: "/",
+    loader: () => fetch("http://localhost:3000/group"),
+    hydrateFallbackElement: <Loading />,
     element: <HomePage />,
   },
   {
@@ -40,7 +42,7 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path: "group-detail/:id",
+    path: "/group-detail/:id",
     loader: ({ params }) => fetch(`http://localhost:3000/group/${params.id}`),
     hydrateFallbackElement: <Loading />,
     element: (
@@ -50,7 +52,7 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path: "/my-groups",
+    path: "/myGroups",
     element: (
       <PrivateRoute>
         <MyGroups />
@@ -68,8 +70,8 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path:"/*",
-    element:<Error/>
+    path: "/*",
+    element: <Error />,
   },
 ]);
 export default router;
