@@ -15,7 +15,10 @@ import Error from "../pages/Error";
 const router = createBrowserRouter([
   {
     path: "/",
-    loader: () => fetch("http://localhost:3000/group"),
+    loader: () =>
+      fetch(
+        "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group"
+      ),
     hydrateFallbackElement: <Loading />,
     element: <HomePage />,
   },
@@ -29,7 +32,10 @@ const router = createBrowserRouter([
   },
   {
     path: "/all-group",
-    loader: () => fetch("http://localhost:3000/group"),
+    loader: () =>
+      fetch(
+        "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group"
+      ),
     hydrateFallbackElement: <Loading />,
     element: <AllGroups />,
   },
@@ -43,7 +49,10 @@ const router = createBrowserRouter([
   },
   {
     path: "/group-detail/:id",
-    loader: ({ params }) => fetch(`http://localhost:3000/group/${params.id}`),
+    loader: ({ params }) =>
+      fetch(
+        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${params.id}`
+      ),
     hydrateFallbackElement: <Loading />,
     element: (
       <PrivateRoute>
@@ -61,7 +70,10 @@ const router = createBrowserRouter([
   },
   {
     path: "/updateGroup/:id",
-    loader: ({ params }) => fetch(`http://localhost:3000/group/${params.id}`),
+    loader: ({ params }) =>
+      fetch(
+        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${params.id}`
+      ),
     hydrateFallbackElement: <Loading />,
     element: (
       <PrivateRoute>

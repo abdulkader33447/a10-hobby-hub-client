@@ -14,7 +14,9 @@ const MyGroups = () => {
   useEffect(() => {
     if (userEmail) {
       // -----fetch data based on logged in user ------
-      fetch(`http://localhost:3000/myGroups?email=${userEmail}`)
+      fetch(
+        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/myGroups?email=${userEmail}`
+      )
         .then((res) => res.json())
         .then((data) => setGroups(data));
     }
@@ -36,9 +38,12 @@ const MyGroups = () => {
 
       if (result.isConfirmed) {
         // start deleting the group
-        fetch(`http://localhost:3000/group/${_id}`, {
-          method: "DELETE",
-        })
+        fetch(
+          `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${_id}`,
+          {
+            method: "DELETE",
+          }
+        )
           .then((res) => res.json())
           .then((data) => {
             // console.log("after delete", data);

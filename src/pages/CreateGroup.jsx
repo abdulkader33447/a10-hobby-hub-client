@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 import { AuthContext } from "../contexts/AuthContext";
 
 const CreateGroup = () => {
-const {user} = useContext(AuthContext)
+  const { user } = useContext(AuthContext);
 
   const handleCreateGroup = (e) => {
     e.preventDefault();
@@ -17,13 +17,16 @@ const {user} = useContext(AuthContext)
     // console.log(newGroup);
 
     // send group data to the db
-    fetch("http://localhost:3000/group", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(newGroup),
-    })
+    fetch(
+      "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group",
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(newGroup),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         if (data.insertedId) {
@@ -115,10 +118,7 @@ const {user} = useContext(AuthContext)
 
             {/* input-6 */}
             <fieldset className="fieldset  rounded-box p-2">
-              <label
-                htmlFor="startDate"
-                className="label"
-              >
+              <label htmlFor="startDate" className="label">
                 Start Date <span className="text-red-500">*</span>
               </label>
               <input

@@ -31,22 +31,25 @@ const UpdateGroup = () => {
     // console.log(updateGroup);
 
     // send updated group to the db
-    fetch(`http://localhost:3000/group/${_id}`, {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(updateGroup),
-    })
+    fetch(
+      `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${_id}`,
+      {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(updateGroup),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
-        if(data.modifiedCount){
+        if (data.modifiedCount) {
           Swal.fire({
-          title: "Group updated successfully!",
-          icon: "success",
-          draggable: true,
-          timer: 2000,
-        });
+            title: "Group updated successfully!",
+            icon: "success",
+            draggable: true,
+            timer: 2000,
+          });
         }
         // console.log(data);
       });
@@ -82,7 +85,6 @@ const UpdateGroup = () => {
                 name="hobbyCategory"
                 id=""
                 className="outline-none focus:bg-[#c9ddf6] bg-white p-[11px] rounded-box"
-                
               >
                 <option value="Drawing & Painting">Drawing & Painting</option>
                 <option value="Photography">Photography</option>
