@@ -213,14 +213,13 @@ const GroupDetail = () => {
                 </ul>
               </div>
               {isExpired ? (
-              <p className="text-center">The group is no longer active</p>
-            ) : (
-              <button className="btn btn-block mt-4 border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
-                Join Group
-              </button>
-            )}
+                <p className="text-center">The group is no longer active</p>
+              ) : (
+                <button className="btn btn-block mt-4 border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
+                  Join Group
+                </button>
+              )}
             </div>
-            
 
             <div>
               <img

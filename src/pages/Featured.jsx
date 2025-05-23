@@ -1,8 +1,11 @@
-import React from "react";
+
 import { Link } from "react-router";
 
 const Featured = ({ group }) => {
+  // console.log(group);
   const { _id, groupName, imageURL, description } = group;
+
+ 
   return (
     <div>
       <div className="card bg-base-100  w-full  shadow-sm">
@@ -27,10 +30,15 @@ const Featured = ({ group }) => {
             )}
           </p>
           <div className="card-actions justify-end">
-            <Link to={`/group-detail/${_id}`}><button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">See More</button></Link>
+            <Link to={`/group-detail/${_id}`}>
+              <button className="btn border-none shadow-none hover:bg-[#c9ddf6] bg-[#b4d4ff]">
+                See More
+              </button>
+            </Link>
           </div>
         </div>
       </div>
+      
     </div>
   );
 };
