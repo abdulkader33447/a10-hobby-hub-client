@@ -87,7 +87,7 @@ const MyGroups = () => {
                 <td className="p-2">{group.groupName}</td>
                 <td className="p-2">{group.hobbyCategory}</td>
                 <td className="p-2">{group.startDate}</td>
-                <td className="p-2 space-x-2 space-y-10">
+                <td className="p-2 space-x-2 space-y-4">
                   <Link
                     to={`/updateGroup/${group._id}`}
                     className="bg-blue-500 text-white sm:px-2 px-1 sm:py-1 rounded"
@@ -96,7 +96,7 @@ const MyGroups = () => {
                   </Link>
                   <button
                     onClick={() => handleDeleteGroup(group._id)}
-                    className="bg-red-500 cursor-pointer text-white sm:px-2 px-1 sm:py-1 rounded "
+                    className="bg-red-500 cursor-pointer text-white sm:px-2 sm:mt-auto mt-3 px-1 sm:py-1 rounded "
                   >
                     Delete
                   </button>
