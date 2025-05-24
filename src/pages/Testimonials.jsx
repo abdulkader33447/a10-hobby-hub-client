@@ -8,7 +8,7 @@ import devidImg from "../assets/10-david-solola-ebook.jpg";
 
 const Testimonials = () => {
   return (
-    <div className="my-20">
+    <div className="my-20 sm:w-10/12 w-11/12 mx-auto">
       <h1 className="sm:text-4xl text-3xl font-semibold text-center">
         Stories from Happy Hobbyists
       </h1>
