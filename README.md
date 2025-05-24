@@ -1,6 +1,6 @@
 # 🎯 HobbyHub - Discover & Join Local Hobby Groups
 
-🌐 **Live Site:** [https://hobbyhub-community.web.app](https://hobbyhub-community.web.app)
+🌐 **Live Site:** (https://hobby-hub-app.web.app/myGroups)
 
 HobbyHub is a vibrant platform where people can discover, or create local hobby-based groups such as book clubs, hiking teams, painting circles, and more. It fosters a sense of community through shared interests and real-life meetups.
 
