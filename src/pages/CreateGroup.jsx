@@ -17,16 +17,13 @@ const CreateGroup = () => {
     // console.log(newGroup);
 
     // send group data to the db
-    fetch(
-      "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group",
-      {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(newGroup),
-      }
-    )
+    fetch("https://abdulkader-assignment-10-server.vercel.app/group", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(newGroup),
+    })
       .then((res) => res.json())
       .then((data) => {
         if (data.insertedId) {

@@ -15,7 +15,7 @@ const MyGroups = () => {
     if (userEmail) {
       // -----fetch data based on logged in user ------
       fetch(
-        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/myGroups?email=${userEmail}`
+        `https://abdulkader-assignment-10-server.vercel.app/myGroups?email=${userEmail}`
       )
         .then((res) => res.json())
         .then((data) => setGroups(data));
@@ -39,7 +39,7 @@ const MyGroups = () => {
       if (result.isConfirmed) {
         // start deleting the group
         fetch(
-          `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${_id}`,
+          `https://abdulkader-assignment-10-server.vercel.app/group/${_id}`,
           {
             method: "DELETE",
           }

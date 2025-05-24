@@ -31,16 +31,13 @@ const UpdateGroup = () => {
     // console.log(updateGroup);
 
     // send updated group to the db
-    fetch(
-      `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${_id}`,
-      {
-        method: "PUT",
-        headers: {
-          "content-type": "application/json",
-        },
-        body: JSON.stringify(updateGroup),
-      }
-    )
+    fetch(`https://abdulkader-assignment-10-server.vercel.app/group/${_id}`, {
+      method: "PUT",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(updateGroup),
+    })
       .then((res) => res.json())
       .then((data) => {
         if (data.modifiedCount) {

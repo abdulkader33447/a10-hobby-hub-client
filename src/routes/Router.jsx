@@ -16,9 +16,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     loader: () =>
-      fetch(
-        "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group"
-      ),
+      fetch("https://abdulkader-assignment-10-server.vercel.app/group"),
     hydrateFallbackElement: <Loading />,
     element: <HomePage />,
   },
@@ -33,9 +31,7 @@ const router = createBrowserRouter([
   {
     path: "/all-group",
     loader: () =>
-      fetch(
-        "https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group"
-      ),
+      fetch("https://abdulkader-assignment-10-server.vercel.app/group"),
     hydrateFallbackElement: <Loading />,
     element: <AllGroups />,
   },
@@ -51,7 +47,7 @@ const router = createBrowserRouter([
     path: "/group-detail/:id",
     loader: ({ params }) =>
       fetch(
-        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${params.id}`
+        `https://abdulkader-assignment-10-server.vercel.app/group/${params.id}`
       ),
     hydrateFallbackElement: <Loading />,
     element: (
@@ -72,7 +68,7 @@ const router = createBrowserRouter([
     path: "/updateGroup/:id",
     loader: ({ params }) =>
       fetch(
-        `https://abdulkader-assignment-10-server-pzg4iofw3.vercel.app/group/${params.id}`
+        `https://abdulkader-assignment-10-server.vercel.app/group/${params.id}`
       ),
     hydrateFallbackElement: <Loading />,
     element: (
